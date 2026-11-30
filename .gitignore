@@ -1,0 +1,9 @@
+# Build output
+bin/
+obj/
+.dotnet-home/
+.vs/
+*.user
+*.suo
+# User feedback data
+reviews.json
