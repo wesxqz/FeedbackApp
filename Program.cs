@@ -73,19 +73,22 @@ public sealed class PasswordForm : Form
 
 public sealed class AdminForm : Form
 {
-    readonly List<Review> all=ReviewStore.Load(); readonly DataGridView grid=new(); readonly ComboBox cat=new(), rate=new(); readonly Label stats=new();
+    readonly List<Review> all=ReviewStore.Load(); readonly DataGridView grid=new(); readonly ComboBox cat=new(), rate=new(); readonly Label stats=new(); bool onlyCritical=false;
     static readonly string[] Categories={"Все","Сервис","Качество товара","Скорость работы","ИТ-поддержка"};
     public AdminForm()
     {
         Text="Панель администратора";StartPosition=FormStartPosition.CenterParent;Size=new Size(950,580);
         cat.DropDownStyle=ComboBoxStyle.DropDownList;cat.Items.AddRange(Categories);cat.SelectedIndex=0;cat.SetBounds(20,18,220,30);
         rate.DropDownStyle=ComboBoxStyle.DropDownList;rate.Items.AddRange(new object[]{"Все оценки","1","2","3","4","5"});rate.SelectedIndex=0;rate.SetBounds(260,18,150,30);
-        var refresh=new Button{Text="Показать",Location=new Point(430,18),Size=new Size(100,30)};refresh.Click+=(_,_)=>RefreshGrid();
+        var refresh=new Button{Text="Показать",Location=new Point(430,18),Size=new Size(100,30)};refresh.Click+=(_,_)=>{onlyCritical=false;RefreshGrid();};
+        var criticalButton=new Button{Text="Критические (1–2)",Location=new Point(545,18),Size=new Size(150,30)};criticalButton.Click+=(_,_)=>{onlyCritical=true;RefreshGrid();};
         grid.SetBounds(20,65,890,380);grid.ReadOnly=true;grid.AllowUserToAddRows=false;grid.AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill;grid.SelectionMode=DataGridViewSelectionMode.FullRowSelect;
         stats.SetBounds(20,465,890,65);stats.Font=new Font("Segoe UI",10,FontStyle.Bold);
-        Controls.AddRange(new Control[]{cat,rate,refresh,grid,stats});RefreshGrid();
+        Controls.AddRange(new Control[]{cat,rate,refresh,criticalButton,grid,stats});RefreshGrid();
     }
-    void RefreshGrid(){int r=rate.SelectedIndex;var filtered=ReviewStore.Filter(all,cat.Text,r==0?0:r);grid.DataSource=null;grid.DataSource=filtered.Select(x=>new{Name=x.Name,Date=x.Date.ToString("dd.MM.yyyy"),x.Category,Rating=x.Rating,Comment=x.Comment}).ToList();var avg=ReviewStore.Average(filtered);var critical=filtered.Count(x=>x.Rating<=2);stats.Text=$"Отзывов: {filtered.Count}    Средняя оценка: {(avg.HasValue?avg.Value.ToString("F2"):"нет данных")}    Критических (1–2): {critical}\n"+string.Join("    ",Categories.Skip(1).Select(c=>{var a=ReviewStore.Average(filtered.Where(x=>x.Category==c));return $"{c}: {(a.HasValue?a.Value.ToString("F2"):"нет данных")}";}));}
+    void RefreshGrid(){int r=rate.SelectedIndex;var filtered=ReviewStore.Filter(all,cat.Text,r==0?0:r);if(onlyCritical)filtered=filtered.Where(x=>x.Rating<=2).ToList();grid.DataSource=null;grid.DataSource=filtered.Select(x=>new{Name=x.Name,Date=x.Date.ToString("dd.MM.yyyy"),x.Category,Rating=x.Rating,Comment=x.Comment}).ToList();var avg=ReviewStore.Average(filtered);var critical=filtered.Count(x=>x.Rating<=2);stats.Text=$"Отзывов: {filtered.Count}    Средняя оценка: {(avg.HasValue?avg.Value.ToString("F2"):"нет данных")}    Критических (1–2): {critical}\n"+string.Join("    ",Categories.Skip(1).Select(c=>{var a=ReviewStore.Average(filtered.Where(x=>x.Category==c));return $"{c}: {(a.HasValue?a.Value.ToString("F2"):"нет данных")}";}));}
 }
+
+
 
 
