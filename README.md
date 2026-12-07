@@ -1,6 +1,6 @@
 # Комплект учебной практики УП.01.01
 
-Рабочая версия программного модуля находится в `FeedbackApp/` и сделана на C# Windows Forms для Visual Studio 2022. Откройте `FeedbackApp/FeedbackApp.csproj` и нажмите **F5**.
+Рабочая версия программного модуля находится в `FeedbackApp/` и сделана на C# Windows Forms для Visual Studio. Откройте `FeedbackApp/FeedbackApp.csproj` и нажмите **F5**.
 
 Отчет описывает GUI-версию приложения, собственные результаты проверок, скриншоты приложения и отладчика, а также снимок `git log --oneline`.
 
