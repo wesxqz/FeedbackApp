@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- Проверяется та же логика, что работает в приложении -->
+  <ItemGroup>
+    <Compile Include="..\FeedbackApp\Models\*.cs" LinkBase="Models" />
+    <Compile Include="..\FeedbackApp\Services\*.cs" LinkBase="Services" />
+  </ItemGroup>
+</Project>
