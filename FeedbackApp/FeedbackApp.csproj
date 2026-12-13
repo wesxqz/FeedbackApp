@@ -7,4 +7,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <!-- При первом запуске копирует демонстрационные отзывы рядом с программой -->
+  <Target Name="CopyDemoReviews" AfterTargets="Build" Condition="!Exists('$(OutDir)reviews.json')">
+    <Copy SourceFiles="SampleData\reviews.json" DestinationFolder="$(OutDir)" />
+  </Target>
 </Project>

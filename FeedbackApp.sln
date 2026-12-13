@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedbackApp", "FeedbackApp.csproj", "{30268B7C-C235-4843-B38C-B6AD2A447BF9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedbackApp", "FeedbackApp\FeedbackApp.csproj", "{30268B7C-C235-4843-B38C-B6AD2A447BF9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedbackApp.Tests", "FeedbackApp.Tests\FeedbackApp.Tests.csproj", "{7B1D4F2A-93C6-4E5B-A1D0-52E8C6F3B901}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,5 +20,9 @@ Global
 		{30268B7C-C235-4843-B38C-B6AD2A447BF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{30268B7C-C235-4843-B38C-B6AD2A447BF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{30268B7C-C235-4843-B38C-B6AD2A447BF9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B1D4F2A-93C6-4E5B-A1D0-52E8C6F3B901}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B1D4F2A-93C6-4E5B-A1D0-52E8C6F3B901}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B1D4F2A-93C6-4E5B-A1D0-52E8C6F3B901}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B1D4F2A-93C6-4E5B-A1D0-52E8C6F3B901}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

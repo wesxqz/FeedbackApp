@@ -7,3 +7,6 @@ obj/
 *.suo
 # User feedback data
 reviews.json
+reviews.broken-*.json
+# Demo data for the report must stay in the repository
+!FeedbackApp/SampleData/reviews.json
