@@ -26,4 +26,3 @@ dotnet run --project FeedbackApp.Tests
 | `FeedbackApp/Forms` | четыре окна программы |
 | `FeedbackApp/SampleData` | демонстрационные отзывы |
 | `FeedbackApp.Tests` | 20 автоматических проверок |
-| `docs` | блок-схемы, диаграммы, скриншоты |
